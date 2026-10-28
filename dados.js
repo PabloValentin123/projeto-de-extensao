@@ -1,7 +1,7 @@
 // dados.js - Meta 2: informações validadas organizadas para uso no portal.
 // Exemplo de filtro por categoria:
 //   canais.filter(c => c.categoria.includes("Racismo"))
-
+ 
 const canais = [
   {
     id: 1,
@@ -54,9 +54,25 @@ const canais = [
   {
     id: 7,
     titulo: "Ouvidoria-Geral do SUS (Disque Saúde 136)",
-    categoria: ["Capacitismo"],
+    categoria: ["Capacitismo", "Saúde mental"],
     descricao: "Recebe denúncias, reclamações e solicitações sobre serviços de saúde do SUS. Atende pelo número 136 e também permite registrar a manifestação pela internet.",
     numero: "136",
     link: "https://www.gov.br/pt-br/servicos/cadastrar-manifestacao-na-ouvidoria-geral-do-sus-ouvsus"
+  },
+  {
+    id: 8,
+    titulo: "Rede de Atenção Psicossocial - CAPS (SUS)",
+    categoria: ["Saúde mental"],
+    descricao: "Serviços públicos do SUS para cuidar da saúde mental, inclusive em situações de crise. O atendimento no CAPS pode começar por procura direta ou por encaminhamento de outro serviço.",
+    numero: null,
+    link: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental"
+  },
+  {
+    id: 9,
+    titulo: "188 - Centro de Valorização da Vida (CVV)",
+    categoria: ["Saúde mental"],
+    descricao: "Apoio emocional e prevenção do suicídio. Gratuito, anônimo e 24 horas, por telefone, chat e e-mail. Serviço do CVV, organização da sociedade civil que atua em cooperação com o Ministério da Saúde.",
+    numero: "188",
+    link: "https://www.cvv.org.br"
   }
 ];
