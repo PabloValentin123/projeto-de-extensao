@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bússola de apoio | Portal informativo de conscientização e apoio social</title>
+  <meta name="description" content="Encontre os canais oficiais de denúncia e apoio para violência, discriminação e saúde mental.">
+
+  <!-- Google Analytics (GA4): troque G-XXXXXXXXXX pelo seu ID de métricas (nas DUAS linhas abaixo) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { allow_google_signals: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/>
+        <polygon points="24,8 30,24 24,40 18,24" fill="#f2a900"/>
+        <polygon points="24,8 30,24 18,24" fill="#ffffff"/>
+        <circle cx="24" cy="24" r="2.5" fill="#083f5f"/>
+      </svg>
+      <div>
+        <h1>Bússola de apoio</h1>
+        <p>Portal informativo de conscientização e apoio social</p>
+      </div>
+    </div>
+    <button type="button" id="sair" class="sair" title="Sai deste site agora (atalho: tecla Esc)">Sair rápido</button>
+  </header>
+
+  <main>
+    <section class="busca" aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca">Para onde você precisa ir?</h2>
+      <p>Escolha um tema ou digite o que procura. Mostramos os canais oficiais de denúncia e apoio.</p>
+
+      <label for="q" class="so-leitor">Buscar canal</label>
+      <input type="search" id="q" placeholder="Ex.: racismo, assédio, 180" autocomplete="off">
+
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por tema"></div>
+      <p id="contagem" aria-live="polite"></p>
+    </section>
+
+    <section id="cards" class="cards" aria-label="Canais de denúncia e apoio"></section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Em risco imediato, ligue 190.</strong> Os canais deste portal complementam a polícia, não a substituem.</p>
+    <p>Este portal reúne informações públicas para conscientização e encaminhamento. Não é orientação jurídica nem atendimento de saúde. Números e links podem mudar: confira sempre no site oficial.</p>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script>
+    (function () {
+      var SAIDA = "https://www.google.com.br";
+      var cards = document.getElementById("cards");
+      var filtros = document.getElementById("filtros");
+      var busca = document.getElementById("q");
+      var contagem = document.getElementById("contagem");
+      var temaAtual = "Todos";
+
+      function normaliza(t) {
+        return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function evento(nome, canal, tipo) {
+        if (typeof gtag === "function") gtag("event", nome, { canal: canal, tipo: tipo });
+      }
+
+      function el(tag, classe, texto) {
+        var e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+      }
+
+      // Lista de temas, na ordem alfabética, a partir do dados.js
+      var temas = [];
+      canais.forEach(function (c) {
+        c.categoria.forEach(function (t) { if (temas.indexOf(t) === -1) temas.push(t); });
+      });
+      temas.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+
+      function criaFiltro(tema) {
+        var b = el("button", "filtro", tema);
+        b.type = "button";
+        b.setAttribute("aria-pressed", tema === temaAtual ? "true" : "false");
+        b.addEventListener("click", function () {
+          temaAtual = tema;
+          Array.prototype.forEach.call(filtros.children, function (f) {
+            f.setAttribute("aria-pressed", f.textContent === tema ? "true" : "false");
+          });
+          mostra();
+        });
+        filtros.appendChild(b);
+      }
+      criaFiltro("Todos");
+      temas.forEach(criaFiltro);
+
+      function criaCard(c) {
+        var card = el("article", "card");
+        card.appendChild(el("h3", "", c.titulo));
+
+        var lista = el("ul", "temas");
+        c.categoria.forEach(function (t) { lista.appendChild(el("li", "", t)); });
+        card.appendChild(lista);
+
+        card.appendChild(el("p", "", c.descricao));
+
+        if (c.numero) {
+          var digitos = c.numero.replace(/\D/g, "");
+          var tel = el("a", "numero", c.numero);
+          tel.href = "tel:" + (digitos.length <= 3 ? digitos : "+55" + digitos);
+          tel.setAttribute("aria-label", "Ligar para " + c.numero + " - " + c.titulo);
+          tel.addEventListener("click", function () { evento("canal_clique", c.titulo, "telefone"); });
+          card.appendChild(tel);
+        }
+
+        var acoes = el("p", "acoes");
+        var site = el("a", "", "Acessar página oficial");
+        site.href = c.link;
+        site.target = "_blank";
+        site.rel = "noopener noreferrer";
+        site.addEventListener("click", function () { evento("canal_clique", c.titulo, "site"); });
+        acoes.appendChild(site);
+        card.appendChild(acoes);
+        return card;
+      }
+
+      function mostra() {
+        var termo = normaliza(busca.value.trim());
+        var achados = canais.filter(function (c) {
+          var noTema = temaAtual === "Todos" || c.categoria.indexOf(temaAtual) !== -1;
+          var texto = normaliza([c.titulo, c.descricao, c.numero || "", c.categoria.join(" ")].join(" "));
+          return noTema && (!termo || texto.indexOf(termo) !== -1);
+        });
+
+        cards.innerHTML = "";
+        achados.forEach(function (c) { cards.appendChild(criaCard(c)); });
+
+        if (!achados.length) {
+          var vazio = el("p", "vazio", "Nenhum canal encontrado. Tente outra palavra ou escolha “Todos”. Em risco imediato, ligue 190.");
+          cards.appendChild(vazio);
+        }
+        contagem.textContent = achados.length === 1 ? "1 canal encontrado" : achados.length + " canais encontrados";
+      }
+
+      busca.addEventListener("input", mostra);
+
+      function sair() { window.location.replace(SAIDA); }
+      document.getElementById("sair").addEventListener("click", sair);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") sair(); });
+
+      mostra();
+    })();
+  </script>
+</body>
+</html>
