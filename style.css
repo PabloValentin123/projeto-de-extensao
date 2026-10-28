@@ -1,0 +1,134 @@
+/* Portal informativo de conscientização e apoio social - style.css (Meta 4) */
+
+:root {
+  --fundo: #f4f8fb;
+  --superficie: #ffffff;
+  --texto: #10242f;
+  --texto-suave: #3d5361;
+  --azul: #0a5a87;
+  --azul-escuro: #083f5f;
+  --borda: #c3d2dc;
+  --sair: #b3261e;
+  --foco: #f2a900;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+a { color: var(--azul); }
+a:hover { color: var(--azul-escuro); }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Cabeçalho */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--azul-escuro); color: #fff;
+}
+.marca { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.marca svg { flex: none; width: 2.5rem; height: 2.5rem; }
+.marca h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+.marca p { margin: 0; font-size: 0.9rem; color: #d6e6f0; }
+
+.sair {
+  flex: none;
+  padding: 0.6rem 1rem;
+  border: 2px solid #fff; border-radius: 0.5rem;
+  background: var(--sair); color: #fff;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.sair:hover { background: #8f1d17; }
+
+/* Conteúdo */
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+
+.busca h2 { margin: 0 0 0.25rem; font-size: 1.75rem; line-height: 1.25; }
+.busca p { margin: 0 0 1rem; max-width: 40rem; color: var(--texto-suave); }
+
+#q {
+  width: 100%; max-width: 32rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--texto-suave); border-radius: 0.5rem;
+  background: var(--superficie); color: var(--texto);
+  font: inherit;
+}
+
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+.filtro {
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--azul); border-radius: 999px;
+  background: var(--superficie); color: var(--azul-escuro);
+  font: inherit; font-size: 1rem; cursor: pointer;
+}
+.filtro:hover { background: #e3eff6; }
+.filtro[aria-pressed="true"] { background: var(--azul); color: #fff; font-weight: 700; }
+
+#contagem { margin: 0.75rem 0 1rem; color: var(--texto-suave); font-size: 1rem; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr)); gap: 1rem; }
+
+.card {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda); border-left: 6px solid var(--azul); border-radius: 0.5rem;
+}
+.card h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.card p { margin: 0; }
+
+.temas { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.temas li {
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.25rem;
+  background: #e3eff6; color: var(--azul-escuro);
+  font-size: 0.9rem;
+}
+
+.numero {
+  display: inline-block; align-self: flex-start;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--azul); color: #fff;
+  font-size: 1.6rem; font-weight: 700; line-height: 1.3; text-decoration: none;
+}
+.numero:hover { background: var(--azul-escuro); color: #fff; }
+
+.acoes { margin-top: auto; }
+
+.vazio {
+  padding: 1.5rem; border: 2px dashed var(--borda); border-radius: 0.5rem;
+  background: var(--superficie);
+}
+
+/* Rodapé */
+.rodape { padding: 1.5rem 1.25rem; background: var(--azul-escuro); color: #fff; }
+.rodape p { max-width: 68rem; margin: 0 auto 0.5rem; font-size: 1rem; }
+.rodape a { color: #fff; }
+
+/* Telas pequenas */
+@media (max-width: 36rem) {
+  body { font-size: 1.0625rem; }
+  .topo { padding: 0.6rem 0.9rem; }
+  .marca p { display: none; }
+  .marca h1 { font-size: 1.15rem; }
+  .busca h2 { font-size: 1.5rem; }
+  main { padding: 1.25rem 0.9rem 1.5rem; }
+}
