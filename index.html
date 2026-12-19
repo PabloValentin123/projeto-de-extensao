@@ -3,162 +3,754 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bússola de apoio | Portal informativo de conscientização e apoio social</title>
-  <meta name="description" content="Encontre os canais oficiais de denúncia e apoio para violência, discriminação e saúde mental.">
+  <title>Bússola de Apoio | Portal informativo de conscientização e apoio social</title>
+  <meta
+    name="description"
+    content="Encontre rapidamente os canais oficiais de denúncia, emergência e acolhimento para violência, discriminação e saúde mental no Brasil."
+  >
+  <meta name="theme-color" content="#083b57">
 
-  <!-- Google Analytics (GA4): troque G-XXXXXXXXXX pelo seu ID de métricas (nas DUAS linhas abaixo) ((fazer sexta feira)) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <!-- Google Analytics (GA4): substitua G-XXXXXXXXXX pelo seu ID real para ativar -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { allow_google_signals: false });
+    (function () {
+      const GA_ID = "G-XXXXXXXXXX";
+      if (!GA_ID || GA_ID === "G-XXXXXXXXXX") return;
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+      document.head.appendChild(script);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_ID, { allow_google_signals: false });
+    })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+  >
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo principal</a>
 
   <header class="topo">
-    <div class="marca">
-      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/>
-        <polygon points="24,8 30,24 24,40 18,24" fill="#f2a900"/>
-        <polygon points="24,8 30,24 18,24" fill="#ffffff"/>
-        <circle cx="24" cy="24" r="2.5" fill="#083f5f"/>
-      </svg>
-      <div>
-        <h1>Bússola de apoio</h1>
-        <p>Portal informativo de conscientização e apoio social</p>
+    <div class="topo-interno">
+      <div class="marca">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.75" />
+          <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.25" />
+          <polygon points="24,7 30,24 24,41 18,24" fill="#f2a900" />
+          <polygon points="24,7 30,24 18,24" fill="#ffffff" />
+          <circle cx="24" cy="24" r="2.75" fill="#083b57" />
+        </svg>
+        <div class="marca-texto">
+          <h1>Bússola de Apoio</h1>
+          <p>Portal informativo de conscientização e apoio social</p>
+        </div>
+      </div>
+
+      <div class="topo-controles">
+        <div class="fonte-controles" role="group" aria-label="Ajustar tamanho do texto">
+          <button
+            type="button"
+            id="fonte-menos"
+            class="btn-fonte"
+            title="Diminuir tamanho do texto"
+            aria-label="Diminuir tamanho do texto"
+          >
+            A-
+          </button>
+          <button
+            type="button"
+            id="fonte-padrao"
+            class="btn-fonte"
+            title="Restaurar tamanho padrão do texto"
+            aria-label="Restaurar tamanho padrão do texto"
+          >
+            A
+          </button>
+          <button
+            type="button"
+            id="fonte-mais"
+            class="btn-fonte"
+            title="Aumentar tamanho do texto"
+            aria-label="Aumentar tamanho do texto"
+          >
+            A+
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="sair"
+          class="sair"
+          title="Sai deste portal imediatamente (atalho: tecla Esc)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H11a2 2 0 0 0-2 2v3h2V5h8v14h-8v-3H9v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"
+            />
+          </svg>
+          <span>Sair rápido</span>
+          <kbd aria-hidden="true">Esc</kbd>
+        </button>
       </div>
     </div>
-    <button type="button" id="sair" class="sair" title="Sai deste site agora (atalho: tecla Esc)">Sair rápido</button>
   </header>
 
-  <main>
-    <section class="busca" aria-labelledby="titulo-busca">
-      <h2 id="titulo-busca">Para onde você precisa ir?</h2>
-      <p>Escolha um tema ou digite o que procura. Mostramos os canais oficiais de denúncia e apoio.</p>
+  <section class="faixa-urgencia" aria-label="Atalhos de emergência e apoio imediato">
+    <div class="faixa-urgencia-interna">
+      <div class="urgencia-item">
+        <span><strong>Risco imediato?</strong> Acione a Polícia Militar:</span>
+        <a
+          href="tel:190"
+          class="pill-urgencia pill-190"
+          data-numero="190"
+          data-canal="Faixa rápida — 190"
+        >
+          Ligar 190
+        </a>
+      </div>
+      <div class="urgencia-item">
+        <span><strong>Precisa conversar agora?</strong> Apoio emocional 24h:</span>
+        <a
+          href="tel:188"
+          class="pill-urgencia pill-188"
+          data-numero="188"
+          data-canal="Faixa rápida — 188"
+        >
+          Ligar 188 (CVV)
+        </a>
+      </div>
+    </div>
+  </section>
 
-      <label for="q" class="so-leitor">Buscar canal</label>
-      <input type="search" id="q" placeholder="Ex.: racismo, assédio, 180" autocomplete="off">
+  <main id="conteudo">
+    <section class="painel-busca" aria-labelledby="titulo-busca">
+      <div class="busca-cabecalho">
+        <h2 id="titulo-busca">Para onde você precisa ir?</h2>
+        <p>
+          Escolha um tema abaixo ou digite o que procura. Reunimos os canais oficiais e
+          gratuitos de denúncia, emergência e acolhimento.
+        </p>
+      </div>
 
-      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por tema"></div>
-      <p id="contagem" aria-live="polite"></p>
+      <div class="campo-busca">
+        <label for="q" class="so-leitor">Buscar canal por nome, tema, serviço ou número</label>
+        <svg class="icone-busca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+          />
+        </svg>
+        <input
+          type="search"
+          id="q"
+          placeholder="Ex.: racismo, assédio, saúde mental, 180, WhatsApp..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button
+          type="button"
+          id="limpar-busca"
+          class="limpar-busca"
+          aria-label="Limpar campo de busca"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar canais por tema"></div>
+
+      <div class="barra-status">
+        <p id="contagem" aria-live="polite"></p>
+        <button type="button" id="resetar" class="btn-resetar" hidden>
+          Mostrar todos os canais
+        </button>
+      </div>
     </section>
 
-    <section id="cards" class="cards" aria-label="Canais de denúncia e apoio"></section>
+    <section id="info-tema" class="info-tema" aria-live="polite" hidden></section>
+
+    <section id="cards" class="cards" aria-label="Canais oficiais de denúncia e apoio"></section>
   </main>
 
   <footer class="rodape">
-    <p><strong>Em risco imediato, ligue 190.</strong> Os canais deste portal complementam a polícia, não a substituem.</p>
-    <p>Este portal reúne informações públicas para conscientização e encaminhamento. Não é orientação jurídica nem atendimento de saúde. Números e links podem mudar: confira sempre no site oficial.</p>
+    <div class="rodape-interno">
+      <div class="rodape-alerta">
+        <strong>Em risco imediato, ligue 190.</strong> Os canais listados neste portal
+        complementam o atendimento policial e de urgência, mas não os substituem.
+      </div>
+      <div class="rodape-notas">
+        <p>
+          Este portal reúne informações públicas validadas para conscientização e
+          encaminhamento (projeto de extensão — IFRN). Não substitui orientação jurídica
+          nem atendimento médico ou psicológico.
+        </p>
+        <p>
+          Números e endereços eletrônicos podem ser atualizados pelos órgãos responsáveis:
+          confira sempre na página oficial. Este site não salva o histórico das suas buscas.
+        </p>
+      </div>
+    </div>
   </footer>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
 
   <script src="dados.js"></script>
   <script>
     (function () {
-      var SAIDA = "https://www.google.com.br";
-      var cards = document.getElementById("cards");
-      var filtros = document.getElementById("filtros");
-      var busca = document.getElementById("q");
-      var contagem = document.getElementById("contagem");
-      var temaAtual = "Todos";
+      const URL_SAIDA = "https://www.google.com.br";
+      const ESCALA_MIN = 90;
+      const ESCALA_PADRAO = 100;
+      const ESCALA_MAX = 125;
 
-      function normaliza(t) {
-        return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const cardsEl = document.getElementById("cards");
+      const filtrosEl = document.getElementById("filtros");
+      const buscaEl = document.getElementById("q");
+      const limparEl = document.getElementById("limpar-busca");
+      const contagemEl = document.getElementById("contagem");
+      const resetarEl = document.getElementById("resetar");
+      const infoTemaEl = document.getElementById("info-tema");
+      const avisoEl = document.getElementById("aviso");
+      const btnMenos = document.getElementById("fonte-menos");
+      const btnPadrao = document.getElementById("fonte-padrao");
+      const btnMais = document.getElementById("fonte-mais");
+
+      const ehCelular = /Android|iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      );
+
+      let temaAtual = "Todos";
+      let escalaFonte = ESCALA_PADRAO;
+      let timerAviso = null;
+
+      const ROTULOS_TIPO = {
+        emergencia: "Emergência",
+        denuncia: "Denúncia",
+        acolhimento: "Acolhimento"
+      };
+
+      const CAMINHOS_ICONE = {
+        telefone:
+          "M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z",
+        whatsapp:
+          "M12.04 2a9.93 9.93 0 0 0-8.6 14.9L2 22l5.26-1.38A9.93 9.93 0 1 0 12.04 2zm5.8 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.13.07.72-.17 1.4z",
+        email:
+          "M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z",
+        externo:
+          "M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm5 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z",
+        doc:
+          "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z",
+        copiar:
+          "M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"
+      };
+
+      function normaliza(texto) {
+        return String(texto)
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
       }
 
-      function evento(nome, canal, tipo) {
-        if (typeof gtag === "function") gtag("event", nome, { canal: canal, tipo: tipo });
+      function registraEvento(nome, canal, tipo) {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", nome, { canal: canal, tipo: tipo });
+        }
       }
 
       function el(tag, classe, texto) {
-        var e = document.createElement(tag);
-        if (classe) e.className = classe;
-        if (texto) e.textContent = texto;
-        return e;
+        const elemento = document.createElement(tag);
+        if (classe) elemento.className = classe;
+        if (texto !== undefined && texto !== null) elemento.textContent = texto;
+        return elemento;
       }
 
-      // Lista de temas, na ordem alfabética, a partir do dados.js
-      var temas = [];
-      canais.forEach(function (c) {
-        c.categoria.forEach(function (t) { if (temas.indexOf(t) === -1) temas.push(t); });
-      });
-      temas.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+      function criaIcone(nome) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
 
-      function criaFiltro(tema) {
-        var b = el("button", "filtro", tema);
-        b.type = "button";
-        b.setAttribute("aria-pressed", tema === temaAtual ? "true" : "false");
-        b.addEventListener("click", function () {
-          temaAtual = tema;
-          Array.prototype.forEach.call(filtros.children, function (f) {
-            f.setAttribute("aria-pressed", f.textContent === tema ? "true" : "false");
-          });
-          mostra();
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("fill", "currentColor");
+        path.setAttribute("d", CAMINHOS_ICONE[nome] || "");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function mostraAviso(mensagem) {
+        clearTimeout(timerAviso);
+        avisoEl.textContent = mensagem;
+        avisoEl.hidden = false;
+        avisoEl.classList.add("visivel");
+
+        timerAviso = setTimeout(function () {
+          avisoEl.classList.remove("visivel");
+          setTimeout(function () {
+            if (!avisoEl.classList.contains("visivel")) {
+              avisoEl.hidden = true;
+            }
+          }, 220);
+        }, 3800);
+      }
+
+      function copiarComFallback(texto) {
+        return new Promise(function (resolve) {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard
+              .writeText(texto)
+              .then(function () {
+                resolve(true);
+              })
+              .catch(function () {
+                resolve(copiarViaTextarea(texto));
+              });
+          } else {
+            resolve(copiarViaTextarea(texto));
+          }
         });
-        filtros.appendChild(b);
       }
-      criaFiltro("Todos");
-      temas.forEach(criaFiltro);
 
-      function criaCard(c) {
-        var card = el("article", "card");
-        card.appendChild(el("h3", "", c.titulo));
+      function copiarViaTextarea(texto) {
+        try {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          area.style.pointerEvents = "none";
+          document.body.appendChild(area);
+          area.select();
+          area.setSelectionRange(0, area.value.length);
+          const ok = document.execCommand("copy");
+          document.body.removeChild(area);
+          return ok;
+        } catch (erro) {
+          return false;
+        }
+      }
 
-        var lista = el("ul", "temas");
-        c.categoria.forEach(function (t) { lista.appendChild(el("li", "", t)); });
-        card.appendChild(lista);
+      function acionarCopia(valor, rotulo, canal, tipoEvento) {
+        copiarComFallback(valor).then(function (ok) {
+          if (ok) {
+            mostraAviso(rotulo + " copiado: " + valor);
+          } else {
+            mostraAviso(rotulo + ": " + valor);
+          }
+        });
+        registraEvento("canal_copia", canal, tipoEvento);
+      }
 
-        card.appendChild(el("p", "", c.descricao));
+      function trataCliqueTelefone(evento, numero, canal, tipoEvento) {
+        registraEvento("canal_clique", canal, tipoEvento);
+        if (!ehCelular) {
+          evento.preventDefault();
+          copiarComFallback(numero).then(function (ok) {
+            if (ok) {
+              mostraAviso(
+                "Número " + numero + " copiado! Disque no seu telefone para ligar."
+              );
+            } else {
+              mostraAviso("Para ligar, disque " + numero + " no seu telefone.");
+            }
+          });
+        }
+      }
 
-        if (c.numero) {
-          var digitos = c.numero.replace(/\D/g, "");
-          var tel = el("a", "numero", c.numero);
-          tel.href = "tel:" + (digitos.length <= 3 ? digitos : "+55" + digitos);
-          tel.setAttribute("aria-label", "Ligar para " + c.numero + " - " + c.titulo);
-          tel.addEventListener("click", function () { evento("canal_clique", c.titulo, "telefone"); });
-          card.appendChild(tel);
+      function criaBotaoCopiar(valor, rotulo, canal, tipoEvento) {
+        const btn = el("button", "btn-copiar");
+        btn.type = "button";
+        btn.title = "Copiar " + rotulo.toLowerCase();
+        btn.setAttribute("aria-label", "Copiar " + rotulo.toLowerCase() + " " + valor);
+        btn.appendChild(criaIcone("copiar"));
+        btn.appendChild(el("span", "so-leitor", "Copiar"));
+        btn.addEventListener("click", function () {
+          acionarCopia(valor, rotulo, canal, tipoEvento);
+        });
+        return btn;
+      }
+
+      function aplicaFonte(notificar) {
+        document.documentElement.style.fontSize = escalaFonte + "%";
+        btnMenos.disabled = escalaFonte <= ESCALA_MIN;
+        btnPadrao.disabled = escalaFonte === ESCALA_PADRAO;
+        btnMais.disabled = escalaFonte >= ESCALA_MAX;
+        if (notificar) {
+          mostraAviso("Tamanho do texto ajustado para " + escalaFonte + "%.");
+        }
+      }
+
+      function sairRapido() {
+        buscaEl.value = "";
+        window.location.replace(URL_SAIDA);
+      }
+
+      document.querySelectorAll(".pill-urgencia").forEach(function (link) {
+        const numero = link.dataset.numero;
+        const canal = link.dataset.canal;
+        if (!ehCelular) {
+          link.title = "Clique para copiar o número " + numero + " no computador";
+        }
+        link.addEventListener("click", function (e) {
+          trataCliqueTelefone(e, numero, canal, "telefone_rapido");
+        });
+      });
+
+      btnMais.addEventListener("click", function () {
+        if (escalaFonte < ESCALA_MAX) {
+          escalaFonte = Math.min(ESCALA_MAX, escalaFonte + 10);
+          aplicaFonte(true);
+        }
+      });
+
+      btnMenos.addEventListener("click", function () {
+        if (escalaFonte > ESCALA_MIN) {
+          escalaFonte = Math.max(ESCALA_MIN, escalaFonte - 10);
+          aplicaFonte(true);
+        }
+      });
+
+      btnPadrao.addEventListener("click", function () {
+        if (escalaFonte !== ESCALA_PADRAO) {
+          escalaFonte = ESCALA_PADRAO;
+          aplicaFonte(true);
+        }
+      });
+
+      document.getElementById("sair").addEventListener("click", sairRapido);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          sairRapido();
+        }
+      });
+
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          buscaEl.value = "";
+          if (typeof mostra === "function") mostra();
+        }
+      });
+
+      aplicaFonte(false);
+
+      if (typeof canais === "undefined" || !Array.isArray(canais)) {
+        contagemEl.textContent = "Não foi possível carregar a lista completa de canais.";
+        const fallback = el("div", "vazio");
+        fallback.appendChild(
+          el(
+            "p",
+            "",
+            "Houve um problema ao carregar os dados do portal. Use os canais nacionais imediatos:"
+          )
+        );
+        fallback.appendChild(
+          el(
+            "p",
+            "",
+            "190 (Polícia Militar) • 180 (Atendimento à Mulher) • 100 (Direitos Humanos) • 188 (CVV)"
+          )
+        );
+        cardsEl.appendChild(fallback);
+        return;
+      }
+
+      const contagemTemas = {};
+      const temas = [];
+
+      canais.forEach(function (canal) {
+        canal.categoria.forEach(function (tema) {
+          if (!contagemTemas[tema]) {
+            contagemTemas[tema] = 0;
+            temas.push(tema);
+          }
+          contagemTemas[tema] += 1;
+        });
+      });
+
+      temas.sort(function (a, b) {
+        return a.localeCompare(b, "pt-BR");
+      });
+
+      function selecionarTema(tema) {
+        temaAtual = tema;
+        Array.from(filtrosEl.children).forEach(function (botao) {
+          botao.setAttribute(
+            "aria-pressed",
+            botao.dataset.tema === tema ? "true" : "false"
+          );
+        });
+        mostra();
+      }
+
+      function criaFiltro(tema, total) {
+        const botao = el("button", "filtro");
+        botao.type = "button";
+        botao.dataset.tema = tema;
+        botao.setAttribute("aria-pressed", tema === temaAtual ? "true" : "false");
+        botao.appendChild(el("span", "", tema));
+        botao.appendChild(el("span", "filtro-qtd", String(total)));
+        botao.addEventListener("click", function () {
+          selecionarTema(tema);
+        });
+        filtrosEl.appendChild(botao);
+      }
+
+      criaFiltro("Todos", canais.length);
+      temas.forEach(function (tema) {
+        criaFiltro(tema, contagemTemas[tema]);
+      });
+
+      function atualizaInfoTema() {
+        infoTemaEl.textContent = "";
+        if (
+          temaAtual === "Todos" ||
+          typeof temasInfo === "undefined" ||
+          !temasInfo[temaAtual]
+        ) {
+          infoTemaEl.hidden = true;
+          return;
         }
 
-        var acoes = el("p", "acoes");
-        var site = el("a", "", "Acessar página oficial");
-        site.href = c.link;
-        site.target = "_blank";
-        site.rel = "noopener noreferrer";
-        site.addEventListener("click", function () { evento("canal_clique", c.titulo, "site"); });
-        acoes.appendChild(site);
+        const info = temasInfo[temaAtual];
+        const cabecalho = el("div", "info-tema-cabecalho");
+        cabecalho.appendChild(el("span", "info-tema-tag", "Sobre o tema e seus direitos"));
+        cabecalho.appendChild(el("h3", "", info.titulo));
+        infoTemaEl.appendChild(cabecalho);
+
+        infoTemaEl.appendChild(el("p", "info-tema-def", info.definicao));
+
+        const grade = el("div", "info-tema-detalhes");
+
+        const blocoLei = el("div", "info-bloco");
+        blocoLei.appendChild(el("strong", "", "Enquadramento: "));
+        blocoLei.appendChild(el("span", "", info.baseLegal));
+
+        const blocoDica = el("div", "info-bloco");
+        blocoDica.appendChild(el("strong", "", "Como agir: "));
+        blocoDica.appendChild(el("span", "", info.orientacao));
+
+        grade.appendChild(blocoLei);
+        grade.appendChild(blocoDica);
+        infoTemaEl.appendChild(grade);
+        infoTemaEl.hidden = false;
+      }
+
+      function criaCard(c) {
+        const tipo = c.tipo || "denuncia";
+        const card = el("article", "card card--" + tipo);
+
+        const topoCard = el("div", "card-topo");
+        topoCard.appendChild(
+          el("span", "selo-tipo selo--" + tipo, ROTULOS_TIPO[tipo] || "Apoio")
+        );
+
+        if (c.destaques && c.destaques.length) {
+          const listaDestaques = el("ul", "destaques");
+          c.destaques.forEach(function (item) {
+            listaDestaques.appendChild(el("li", "", item));
+          });
+          topoCard.appendChild(listaDestaques);
+        }
+        card.appendChild(topoCard);
+
+        card.appendChild(el("h3", "", c.titulo));
+        card.appendChild(el("p", "card-desc", c.descricao));
+
+        const listaTemas = el("ul", "temas");
+        c.categoria.forEach(function (tema) {
+          const li = el("li");
+          const chip = el("button", "tema-chip", tema);
+          chip.type = "button";
+          chip.title = "Filtrar canais de " + tema;
+          chip.addEventListener("click", function () {
+            selecionarTema(tema);
+            const alvo = infoTemaEl.hidden ? filtrosEl : infoTemaEl;
+            const reduzMovimento = window.matchMedia(
+              "(prefers-reduced-motion: reduce)"
+            ).matches;
+            alvo.scrollIntoView({
+              behavior: reduzMovimento ? "auto" : "smooth",
+              block: "start"
+            });
+          });
+          li.appendChild(chip);
+          listaTemas.appendChild(li);
+        });
+        card.appendChild(listaTemas);
+
+        const acoes = el("div", "acoes");
+
+        if (c.numero) {
+          const digitos = c.numero.replace(/\D/g, "");
+          const linhaTel = el("div", "acao-grupo");
+
+          const tel = el("a", "btn-acao btn-ligar");
+          tel.href = "tel:" + (digitos.length <= 3 ? digitos : "+55" + digitos);
+          tel.setAttribute("aria-label", "Ligar para " + c.numero + " — " + c.titulo);
+          if (!ehCelular) {
+            tel.title = "No computador, clique para copiar o número " + c.numero;
+          }
+          tel.appendChild(criaIcone("telefone"));
+
+          const textoTel = el("span");
+          textoTel.appendChild(document.createTextNode("Ligar "));
+          textoTel.appendChild(el("strong", "", c.numero));
+          tel.appendChild(textoTel);
+
+          tel.addEventListener("click", function (e) {
+            trataCliqueTelefone(e, c.numero, c.titulo, "telefone");
+          });
+
+          linhaTel.appendChild(tel);
+          linhaTel.appendChild(criaBotaoCopiar(c.numero, "Número", c.titulo, "telefone"));
+          acoes.appendChild(linhaTel);
+        }
+
+        if (c.whatsapp) {
+          const numeroWa = c.whatsappExibicao || c.whatsapp;
+          const linhaWa = el("div", "acao-grupo");
+
+          const wa = el("a", "btn-acao btn-whatsapp");
+          wa.href = "https://wa.me/" + c.whatsapp;
+          wa.target = "_blank";
+          wa.rel = "noopener noreferrer";
+          wa.setAttribute("aria-label", "Abrir WhatsApp " + numeroWa + " — " + c.titulo);
+          wa.appendChild(criaIcone("whatsapp"));
+          wa.appendChild(el("span", "", "WhatsApp: " + numeroWa));
+          wa.addEventListener("click", function () {
+            registraEvento("canal_clique", c.titulo, "whatsapp");
+          });
+
+          linhaWa.appendChild(wa);
+          linhaWa.appendChild(
+            criaBotaoCopiar(numeroWa, "WhatsApp", c.titulo, "whatsapp")
+          );
+          acoes.appendChild(linhaWa);
+        }
+
+        if (c.email) {
+          const linhaEmail = el("div", "acao-grupo");
+
+          const mail = el("a", "btn-acao btn-secundario");
+          mail.href = "mailto:" + c.email;
+          mail.setAttribute("aria-label", "Enviar e-mail para " + c.email);
+          mail.appendChild(criaIcone("email"));
+          mail.appendChild(el("span", "", c.email));
+          mail.addEventListener("click", function () {
+            registraEvento("canal_clique", c.titulo, "email");
+          });
+
+          linhaEmail.appendChild(mail);
+          linhaEmail.appendChild(criaBotaoCopiar(c.email, "E-mail", c.titulo, "email"));
+          acoes.appendChild(linhaEmail);
+        }
+
+        if (c.link) {
+          const site = el("a", "btn-acao btn-site");
+          site.href = c.link;
+          site.target = "_blank";
+          site.rel = "noopener noreferrer";
+          site.appendChild(el("span", "", c.linkTexto || "Acessar página oficial"));
+          site.appendChild(criaIcone("externo"));
+          site.addEventListener("click", function () {
+            registraEvento("canal_clique", c.titulo, "site");
+          });
+          acoes.appendChild(site);
+        }
+
+        if (c.linkSecundario) {
+          const sec = el("a", "btn-acao btn-secundario");
+          sec.href = c.linkSecundario;
+          sec.target = "_blank";
+          sec.rel = "noopener noreferrer";
+          sec.appendChild(criaIcone("doc"));
+          sec.appendChild(
+            el("span", "", c.linkSecundarioTexto || "Material complementar")
+          );
+          sec.addEventListener("click", function () {
+            registraEvento("canal_clique", c.titulo, "guia");
+          });
+          acoes.appendChild(sec);
+        }
+
         card.appendChild(acoes);
         return card;
       }
 
       function mostra() {
-        var termo = normaliza(busca.value.trim());
-        var achados = canais.filter(function (c) {
-          var noTema = temaAtual === "Todos" || c.categoria.indexOf(temaAtual) !== -1;
-          var texto = normaliza([c.titulo, c.descricao, c.numero || "", c.categoria.join(" ")].join(" "));
-          return noTema && (!termo || texto.indexOf(termo) !== -1);
+        const valorBruto = buscaEl.value.trim();
+        const termo = normaliza(valorBruto);
+
+        limparEl.hidden = !valorBruto;
+        resetarEl.hidden = temaAtual === "Todos" && !valorBruto;
+
+        atualizaInfoTema();
+
+        const achados = canais.filter(function (c) {
+          const noTema = temaAtual === "Todos" || c.categoria.indexOf(temaAtual) !== -1;
+          const textoBusca = normaliza(
+            [
+              c.titulo,
+              c.descricao,
+              c.numero || "",
+              c.whatsappExibicao || "",
+              c.email || "",
+              (c.destaques || []).join(" "),
+              c.categoria.join(" ")
+            ].join(" ")
+          );
+          return noTema && (!termo || textoBusca.indexOf(termo) !== -1);
         });
 
-        cards.innerHTML = "";
-        achados.forEach(function (c) { cards.appendChild(criaCard(c)); });
+        cardsEl.textContent = "";
+        achados.forEach(function (canal) {
+          cardsEl.appendChild(criaCard(canal));
+        });
 
         if (!achados.length) {
-          var vazio = el("p", "vazio", "Nenhum canal encontrado. Tente outra palavra ou escolha “Todos”. Em risco imediato, ligue 190.");
-          cards.appendChild(vazio);
+          const vazio = el("div", "vazio");
+          vazio.appendChild(
+            el(
+              "p",
+              "",
+              "Nenhum canal encontrado para essa busca. Tente outra palavra ou selecione “Todos”."
+            )
+          );
+          vazio.appendChild(el("p", "", "Em situação de risco imediato, ligue 190."));
+          cardsEl.appendChild(vazio);
         }
-        contagem.textContent = achados.length === 1 ? "1 canal encontrado" : achados.length + " canais encontrados";
+
+        const sufixoTema = temaAtual !== "Todos" ? " em “" + temaAtual + "”" : "";
+        const textoTotal =
+          achados.length === 1
+            ? "1 canal encontrado"
+            : achados.length + " canais encontrados";
+        contagemEl.textContent = textoTotal + sufixoTema;
       }
 
-      busca.addEventListener("input", mostra);
+      buscaEl.addEventListener("input", mostra);
 
-      function sair() { window.location.replace(SAIDA); }
-      document.getElementById("sair").addEventListener("click", sair);
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") sair(); });
+      limparEl.addEventListener("click", function () {
+        buscaEl.value = "";
+        buscaEl.focus();
+        mostra();
+      });
+
+      resetarEl.addEventListener("click", function () {
+        buscaEl.value = "";
+        selecionarTema("Todos");
+      });
 
       mostra();
     })();
